@@ -1,7 +1,7 @@
 #include <iostream>
-#include <cctype>
-#include <cstdlib>
-#include <ctime>
+#include <cctype>  //Character operations, such as toupper().
+#include <cstdlib> //Random number functions (rand(), srand()).
+#include <ctime>  //Getting the current time using time().
 using namespace std;
 char user_input(){
     char s;
@@ -18,7 +18,7 @@ char user_input(){
 
 char computer_move(){
     char moves[3] = {'R', 'P', 'S'};
-    int random_num = rand() % 3;
+    int random_num = rand() % 3; //rand() generates a pseudo-random integer -> seems to be random but it's produced by algorithm
     return moves[random_num];
 }
 
@@ -55,7 +55,9 @@ void display_final_score(int user_score, int computer_score, int draw_score){
 }
 
 int main(){
-    srand(time(0));
+    srand(time(0));  //internal starting value called a seed.
+    //If you start the generator with the same seed, it produces the same sequence of numbers.
+    //time(0): returns the current calendar time as a number representing seconds since January 1, 1970.
     int rounds;
     cout<<"Enter number of rounds to play: ";
     cin>>rounds;
